@@ -126,3 +126,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
 }
 
 .partline{grid-column:1/-1;margin:1.4rem 0 .2rem;font-size:1.05rem;color:var(--accent)}
+
+#drawer details.part{border-top:1px solid var(--line);margin-top:.2rem}
+#drawer details.part>summary{cursor:pointer;list-style:none;padding:.65rem .4rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+#drawer details.part>summary::-webkit-details-marker{display:none}
+#drawer details.part>summary::after{content:"+";color:var(--accent);font-size:1.2rem}
+#drawer details.part[open]>summary::after{content:"\2212"}
+#drawer details.part ul{padding-bottom:.4rem}
+.refs li{margin:.5rem 0}
