@@ -35,14 +35,20 @@
 
   var overlay = el("div", { id: "overlay" });
   var drawer = el("nav", { id: "drawer", "aria-label": "Site menu" });
-  var html = '<h2>Programs</h2><ul><li><a href="index.html"' + (!current ? ' class="current"' : "") + ">Home</a></li>";
-  var lastPart = "";
+  var html = '<h2>Programs</h2><ul><li><a href="index.html"' + (!current ? ' class="current"' : "") + ">Home</a></li></ul>";
+  var curPart = "";
+  P.forEach(function (p) { if (p.n === current) curPart = p.part; });
+  var open = false, lastPart = "";
   P.forEach(function (p) {
-    if (p.part && p.part !== lastPart) { html += '</ul><h2>' + p.part + '</h2><ul>'; lastPart = p.part; }
+    if (p.part !== lastPart) {
+      if (open) html += "</ul></details>";
+      html += '<details class="part"' + (p.part === curPart ? " open" : "") + "><summary>" + p.part + "</summary><ul>";
+      open = true; lastPart = p.part;
+    }
     if (p.ready) html += '<li><a href="' + p.file + '"' + (p.n === current ? ' class="current"' : "") + ">" + p.n + ". " + p.title + "</a></li>";
     else html += '<li><span class="soon">' + p.n + ". " + p.title + " (coming soon)</span></li>";
   });
-  html += "</ul>";
+  if (open) html += "</ul></details>";
   var steps = document.querySelectorAll(".step[id]");
   if (steps.length) {
     html += "<h2>On this page</h2><ul>";
